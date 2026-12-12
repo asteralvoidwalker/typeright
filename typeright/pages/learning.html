@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0c0e">
+    <title>Learning | TypeRight</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/pages/learning.css">
+
+    <script src="../js/pages/learning.js" defer></script>
+</head>
+
+<body class="learning-page">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a href="../index.html" class="brand">
+                <span class="brand-logo">TR</span>
+                <span>TypeRight</span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item">
+                    <span>⌨</span> Typing Test
+                </a>
+
+                <a href="learning.html" class="nav-item active">
+                    <span>◈</span> Learning
+                </a>
+
+                <a href="leaderboard.html" class="nav-item">
+                    <span>♛</span> Leaderboard
+                </a>
+
+                <a href="competition.html" class="nav-item">
+                    <span>⚔</span> Competition
+                </a>
+
+                <a href="challenges.html" class="nav-item">
+                    <span>✧</span> Challenges
+                </a>
+            </nav>
+
+            <div class="sidebar-label">PERSONAL</div>
+
+            <nav class="sidebar-nav">
+                <a href="inventory.html" class="nav-item">
+                    <span>▣</span> Inventory
+                </a>
+
+                <a href="profile.html" class="nav-item">
+                    <span>◉</span> Profile
+                </a>
+
+                <a href="statistics.html" class="nav-item">
+                    <span>▥</span> Statistics
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">D</div>
+                    <div>
+                        <strong>Guest User</strong>
+                        <span>Free Account</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">Workspace / Learning</span>
+                    <h1>Learning Center</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" aria-label="Notifications">♧</button>
+                    <button class="profile-button">D</button>
+                </div>
+            </header>
+
+            <!-- WELCOME -->
+            <section class="learning-welcome">
+                <div class="welcome-content">
+                    <span class="eyebrow">YOUR SKILL JOURNEY</span>
+                    <h2>Become a better typist.</h2>
+                    <p>
+                        Build accuracy, develop speed, and master your keyboard
+                        one lesson at a time.
+                    </p>
+
+                    <a href="#learning-paths" class="primary-button">
+                        Explore learning paths →
+                    </a>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="floating-key key-one">A</div>
+                    <div class="floating-key key-two">S</div>
+                    <div class="floating-key key-three">D</div>
+                    <div class="floating-key key-four">F</div>
+                    <div class="welcome-circle"></div>
+                </div>
+            </section>
+
+            <!-- OVERVIEW -->
+            <section class="learning-overview">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR PROGRESS</span>
+                        <h2>Learning overview</h2>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+
+                    <article class="overview-card">
+                        <span class="overview-icon">◈</span>
+                        <span class="overview-label">Lessons completed</span>
+                        <strong id="lessons-completed">0</strong>
+                        <span class="overview-caption">Keep progressing</span>
+                    </article>
+
+                    <article class="overview-card">
+                        <span class="overview-icon">⌁</span>
+                        <span class="overview-label">Learning streak</span>
+                        <strong id="learning-streak">0 days</strong>
+                        <span class="overview-caption">Practice consistently</span>
+                    </article>
+
+                    <article class="overview-card">
+                        <span class="overview-icon">◎</span>
+                        <span class="overview-label">Average accuracy</span>
+                        <strong id="learning-accuracy">0%</strong>
+                        <span class="overview-caption">Your learning accuracy</span>
+                    </article>
+
+                    <article class="overview-card">
+                        <span class="overview-icon">↗</span>
+                        <span class="overview-label">Learning progress</span>
+                        <strong id="learning-progress">0%</strong>
+                        <span class="overview-caption">Overall completion</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- CONTINUE LEARNING -->
+            <section class="continue-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+                        <h2>Continue learning</h2>
+                    </div>
+                </div>
+
+                <article class="continue-card">
+
+                    <div class="continue-icon">⌨</div>
+
+                    <div class="continue-info">
+                        <span class="course-category">BEGINNER COURSE</span>
+                        <h3>Keyboard Fundamentals</h3>
+                        <p>Learn the keyboard layout and discover the home row.</p>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+
+                        <span class="progress-text">0% completed</span>
+                    </div>
+
+                    <a href="#learning-paths" class="secondary-button">
+                        Start learning →
+                    </a>
+
+                </article>
+            </section>
+
+            <!-- LEARNING PATHS -->
+            <section class="paths-section" id="learning-paths">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">STRUCTURED COURSES</span>
+                        <h2>Learning paths</h2>
+                        <p>Choose your level and start improving.</p>
+                    </div>
+
+                    <a href="#all-courses" class="text-link">View all courses →</a>
+                </div>
+
+                <div class="paths-grid">
+
+                    <article class="path-card beginner">
+                        <span class="path-number">01</span>
+                        <span class="path-tag">START HERE</span>
+                        <h3>Beginner</h3>
+                        <p>Build a strong foundation and understand proper typing technique.</p>
+                        <div class="path-meta">
+                            <span>8 lessons</span>
+                            <span>Beginner</span>
+                        </div>
+                        <a href="#all-courses">Explore path →</a>
+                    </article>
+
+                    <article class="path-card intermediate">
+                        <span class="path-number">02</span>
+                        <span class="path-tag">BUILD SKILLS</span>
+                        <h3>Intermediate</h3>
+                        <p>Improve typing rhythm, accuracy, and consistency.</p>
+                        <div class="path-meta">
+                            <span>12 lessons</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <a href="#all-courses">Explore path →</a>
+                    </article>
+
+                    <article class="path-card advanced">
+                        <span class="path-number">03</span>
+                        <span class="path-tag">LEVEL UP</span>
+                        <h3>Advanced</h3>
+                        <p>Develop higher speeds while maintaining precise control.</p>
+                        <div class="path-meta">
+                            <span>15 lessons</span>
+                            <span>Advanced</span>
+                        </div>
+                        <a href="#all-courses">Explore path →</a>
+                    </article>
+
+                    <article class="path-card expert">
+                        <span class="path-number">04</span>
+                        <span class="path-tag">MASTER YOUR SKILLS</span>
+                        <h3>Expert</h3>
+                        <p>Challenge your limits with demanding typing exercises.</p>
+                        <div class="path-meta">
+                            <span>10 lessons</span>
+                            <span>Expert</span>
+                        </div>
+                        <a href="#all-courses">Explore path →</a>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- SKILL CATEGORIES -->
+            <section class="skills-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">TARGETED TRAINING</span>
+                        <h2>Improve your skills</h2>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <span>◎</span>
+                        <h3>Accuracy</h3>
+                        <p>Reduce mistakes and improve precision.</p>
+                        <a href="#all-courses">Practice →</a>
+                    </article>
+
+                    <article class="skill-card">
+                        <span>↗</span>
+                        <h3>Speed</h3>
+                        <p>Increase your words per minute.</p>
+                        <a href="#all-courses">Practice →</a>
+                    </article>
+
+                    <article class="skill-card">
+                        <span>⌁</span>
+                        <h3>Rhythm</h3>
+                        <p>Develop a smooth and consistent flow.</p>
+                        <a href="#all-courses">Practice →</a>
+                    </article>
+
+                    <article class="skill-card">
+                        <span>⌨</span>
+                        <h3>Keyboard mastery</h3>
+                        <p>Master keys, symbols, and combinations.</p>
+                        <a href="#all-courses">Practice →</a>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- DAILY PRACTICE -->
+            <section class="daily-practice">
+
+                <div>
+                    <span class="eyebrow">DAILY TRAINING</span>
+                    <h2>Your daily practice</h2>
+                    <p>A short session today can make tomorrow easier.</p>
+                </div>
+
+                <div class="daily-details">
+                    <span>5 minutes</span>
+                    <span>Accuracy training</span>
+                    <a href="../index.html" class="primary-button">Start practice →</a>
+                </div>
+
+            </section>
+
+            <!-- ALL COURSES -->
+            <section class="all-courses" id="all-courses">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">EXPLORE MORE</span>
+                        <h2>All courses</h2>
+                    </div>
+                </div>
+
+                <div class="course-list" id="course-list">
+                    <!-- Courses will be generated with JavaScript -->
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>TypeRight © 2026</span>
+                <span>Practice with purpose. Type with confidence.</span>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>

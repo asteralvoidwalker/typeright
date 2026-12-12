@@ -1,0 +1,454 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0c0c0e">
+    <meta name="description" content="TypeRight — Improve your typing speed, accuracy, and consistency.">
+
+    <title>TypeRight — Typing practice</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Main navigation">
+
+        <a class="brand" href="index.html" aria-label="TypeRight home">
+            <span>t</span><b>r</b>
+        </a>
+
+        <nav class="side-nav">
+
+            <!-- HOME -->
+            <a
+                class="side-button active"
+                href="index.html"
+                aria-label="Home"
+                title="Home"
+                aria-current="page"
+            >⌂</a>
+
+            <!-- TYPING TEST -->
+            <button
+                class="side-button streak"
+                data-page="test"
+                aria-label="Typing test"
+                title="Typing test"
+            >
+                <span>♨</span>
+                <small>1</small>
+            </button>
+
+            <!-- LEARNING -->
+            <a
+                class="side-button"
+                href="pages/learning.html"
+                aria-label="Learning"
+                title="Learning"
+            >▤</a>
+
+            <!-- LEADERBOARD -->
+            <a
+                class="side-button"
+                href="pages/leaderboard.html"
+                aria-label="Leaderboard"
+                title="Leaderboard"
+            >♜</a>
+
+            <!-- COMPETITION -->
+            <a
+                class="side-button letters"
+                href="pages/competition.html"
+                aria-label="Competition"
+                title="Competition"
+            >VS</a>
+
+            <!-- CHALLENGES -->
+            <a
+                class="side-button"
+                href="pages/challenges.html"
+                aria-label="Challenges"
+                title="Challenges"
+            >♢</a>
+
+            <!-- INVENTORY -->
+            <a
+                class="side-button"
+                href="pages/inventory.html"
+                aria-label="Inventory"
+                title="Inventory"
+            >♧</a>
+
+            <!-- STATISTICS -->
+            <a
+                class="side-button"
+                href="pages/statistics.html"
+                aria-label="Statistics"
+                title="Statistics"
+            >▥</a>
+
+        </nav>
+
+        <div class="side-bottom">
+
+            <!-- APPEARANCE SETTINGS PANEL -->
+            <button
+                class="side-button"
+                id="open-settings"
+                aria-label="Appearance settings"
+                title="Appearance settings"
+            >⚙</button>
+
+            <!-- SETTINGS PAGE -->
+            <a
+                class="side-button"
+                href="pages/settings.html"
+                aria-label="Settings page"
+                title="Settings page"
+            >☷</a>
+
+            <!-- PROFILE -->
+            <a
+                class="side-button"
+                href="pages/profile.html"
+                aria-label="Profile"
+                title="Profile"
+            >♙</a>
+
+            <!-- SIGN UP -->
+            <a
+                class="side-button"
+                href="pages/signup.html"
+                aria-label="Sign Up"
+                title="Sign Up"
+            >＋</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="mode-switch" role="tablist" aria-label="Typing mode">
+
+                <button
+                    class="mode-tab selected"
+                    data-mode="test"
+                    role="tab"
+                    aria-selected="true"
+                >test</button>
+
+                <button
+                    class="mode-tab"
+                    data-mode="quotes"
+                    role="tab"
+                    aria-selected="false"
+                >quotes</button>
+
+                <button
+                    class="mode-tab"
+                    data-mode="custom"
+                    role="tab"
+                    aria-selected="false"
+                >custom</button>
+
+                <button
+                    class="mode-tab"
+                    data-mode="code"
+                    role="tab"
+                    aria-selected="false"
+                >code</button>
+
+                <label class="select-wrap">
+
+                    <select id="duration-select" aria-label="Test duration">
+                        <option value="15">15 sec</option>
+                        <option value="30">30 sec</option>
+                        <option value="60">60 sec</option>
+                        <option value="120">120 sec</option>
+                    </select>
+
+                    <span class="select-dot">·</span>
+
+                    <select id="language-select" aria-label="Language">
+                        <option value="EN">EN</option>
+                        <option value="AM">AM</option>
+                    </select>
+
+                    <span class="chevron">⌄</span>
+
+                </label>
+
+            </div>
+
+        </header>
+
+
+        <!-- TYPING TEST -->
+        <section class="test-shell" aria-label="Typing test">
+
+            <div class="stats-row">
+
+                <div class="stat">
+                    <strong id="wpm">—</strong>
+                    <span>wpm</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="accuracy">—</strong>
+                    <span>accuracy</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="time-left">15</strong>
+                    <span>sec</span>
+                </div>
+
+            </div>
+
+            <div class="rule"></div>
+
+
+            <!-- TYPING AREA -->
+            <div
+                class="typing-area"
+                id="typing-area"
+                tabindex="0"
+                aria-label="Typing area. Start typing to begin."
+            >
+
+                <div class="text-display" id="text-display"></div>
+
+                <textarea
+                    id="typing-input"
+                    class="typing-input"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    aria-label="Type the displayed text"
+                ></textarea>
+
+            </div>
+
+
+            <!-- VIRTUAL KEYBOARD -->
+            <div class="keyboard" id="keyboard" aria-label="On-screen keyboard">
+
+                <div class="key-row">
+                    <span class="key" data-key="q">q</span>
+                    <span class="key" data-key="w">w</span>
+                    <span class="key" data-key="e">e</span>
+                    <span class="key" data-key="r">r</span>
+                    <span class="key" data-key="t">t</span>
+                    <span class="key" data-key="y">y</span>
+                    <span class="key" data-key="u">u</span>
+                    <span class="key" data-key="i">i</span>
+                    <span class="key" data-key="o">o</span>
+                    <span class="key" data-key="p">p</span>
+                    <span class="key" data-key="[">[<small>{</small></span>
+                    <span class="key" data-key="]">]<small>}</small></span>
+                </div>
+
+                <div class="key-row">
+                    <span class="key" data-key="a">a</span>
+                    <span class="key" data-key="s">s</span>
+                    <span class="key" data-key="d">d</span>
+                    <span class="key" data-key="f">f</span>
+                    <span class="key" data-key="g">g</span>
+                    <span class="key" data-key="h">h</span>
+                    <span class="key" data-key="j">j</span>
+                    <span class="key" data-key="k">k</span>
+                    <span class="key" data-key="l">l</span>
+                    <span class="key" data-key=";">;<small>:</small></span>
+                    <span class="key" data-key="'">'<small>"</small></span>
+                </div>
+
+                <div class="key-row">
+                    <span class="key" data-key="z">z</span>
+                    <span class="key" data-key="x">x</span>
+                    <span class="key" data-key="c">c</span>
+                    <span class="key" data-key="v">v</span>
+                    <span class="key" data-key="b">b</span>
+                    <span class="key" data-key="n">n</span>
+                    <span class="key" data-key="m">m</span>
+                    <span class="key" data-key=",">,<small>&lt;</small></span>
+                    <span class="key" data-key=".">.<small>&gt;</small></span>
+                    <span class="key" data-key="/">/<small>?</small></span>
+                </div>
+
+                <div class="key-row">
+                    <span class="key space-key" data-key=" ">space</span>
+                </div>
+
+            </div>
+
+
+            <div class="keyboard-note">
+                type anywhere to focus ·
+                <kbd>tab</kbd> + <kbd>enter</kbd> to restart
+            </div>
+
+
+            <!-- RESULTS -->
+            <div class="result-panel" id="result-panel" hidden>
+
+                <h2>Test complete.</h2>
+
+                <div class="result-grid">
+
+                    <div>
+                        <strong id="result-wpm">0</strong>
+                        <span>wpm</span>
+                    </div>
+
+                    <div>
+                        <strong id="result-accuracy">0%</strong>
+                        <span>accuracy</span>
+                    </div>
+
+                    <div>
+                        <strong id="result-correct">0</strong>
+                        <span>correct characters</span>
+                    </div>
+
+                </div>
+
+                <button class="restart-button" id="result-restart">
+                    try again ↻
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- APPEARANCE SETTINGS PANEL -->
+    <section
+        class="settings-panel"
+        id="settings-panel"
+        aria-label="Appearance settings"
+        hidden
+    >
+
+        <div class="settings-heading">
+
+            <div>
+                <span class="eyebrow">PERSONALIZATION</span>
+                <h2>Appearance</h2>
+            </div>
+
+            <button
+                id="close-settings"
+                class="close-button"
+                aria-label="Close settings"
+            >×</button>
+
+        </div>
+
+
+        <p class="settings-description">
+            Tune the typing space to your preference.
+        </p>
+
+
+        <!-- ACCENT COLORS -->
+        <h3>Accent color</h3>
+
+        <div class="swatches" id="swatches">
+
+            <button
+                class="swatch"
+                data-color="#a78bfa"
+                style="--swatch:#a78bfa"
+                aria-label="Violet"
+            ></button>
+
+            <button
+                class="swatch selected"
+                data-color="#f2f2f2"
+                style="--swatch:#f2f2f2"
+                aria-label="White"
+            ></button>
+
+            <button
+                class="swatch"
+                data-color="#63a8ff"
+                style="--swatch:#63a8ff"
+                aria-label="Blue"
+            ></button>
+
+            <button
+                class="swatch"
+                data-color="#63c995"
+                style="--swatch:#63c995"
+                aria-label="Green"
+            ></button>
+
+            <button
+                class="swatch"
+                data-color="#f18ab6"
+                style="--swatch:#f18ab6"
+                aria-label="Pink"
+            ></button>
+
+            <button
+                class="swatch"
+                data-color="#ef7777"
+                style="--swatch:#ef7777"
+                aria-label="Red"
+            ></button>
+
+            <label class="custom-swatch" title="Choose any color">
+                <input type="color" id="custom-color" value="#f2f2f2">
+                <span>＋</span>
+            </label>
+
+        </div>
+
+
+        <!-- BACKGROUND THEMES -->
+        <h3>Background</h3>
+
+        <div class="theme-options">
+
+            <button class="theme-option selected" data-theme="dark">Dark</button>
+            <button class="theme-option" data-theme="oled">OLED</button>
+            <button class="theme-option" data-theme="light">Light</button>
+
+        </div>
+
+
+        <div class="settings-footer">
+            <button id="reset-settings">Reset appearance</button>
+        </div>
+
+    </section>
+
+
+    <!-- BACKDROP AND TOAST -->
+    <div class="panel-backdrop" id="panel-backdrop" hidden></div>
+    <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
